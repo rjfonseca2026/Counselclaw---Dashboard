@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fidem Partners, LLC — Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #0D0D0D;
+    --dark2: #111111;
+    --dark3: #161616;
+    --card: #1A1A1A;
+    --card2: #1E1E1E;
+    --border: #2A2A2A;
+    --navy: #1A3C6E;
+    --navy-light: #2351A0;
+    --gold: #D4AF37;
+    --gold-light: #F0CC55;
+    --gold-dim: #A08820;
+    --text: #E8E8E8;
+    --text-dim: #888;
+    --text-muted: #555;
+    --green: #22C55E;
+    --yellow: #EAB308;
+    --red: #EF4444;
+    --blue: #3B82F6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0A1F3A 0%, #0D0D0D 40%, #1A3C6E22 100%);
+    border-bottom: 1px solid #D4AF3740;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-left {}
+
+  .brand-name {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    background: linear-gradient(135deg, #D4AF37 0%, #F0CC55 40%, #D4AF37 70%, #A08820 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .live-clock {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .founder-badge {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* ── SECTION CARDS ── */
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .section-header {
+    background: linear-gradient(90deg, #1A3C6E22 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .section-badge {
+    font-size: 0.65rem;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .section-body {
+    padding: 20px;
+  }
+
+  /* ── TABLES ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .data-table th {
+    text-align: left;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 12px 12px;
+    border-bottom: 1px solid #1E1E1E;
+    font-size: 0.82rem;
+    vertical-align: middle;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table tr:hover td {
+    background: #ffffff05;
+  }
+
+  .data-table .highlight-row td {
+    background: #1A3C6E10;
+  }
+
+  .data-table .highlight-row:hover td {
+    background: #1A3C6E20;
+  }
+
+  .client-name {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .phase-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .fee-amount {
+    font-weight: 600;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .next-action {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    max-width: 200px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .status-active { background: #EAB30820; color: #EAB308; border: 1px solid #EAB30840; }
+  .status-open   { background: #55555520; color: #888; border: 1px solid #55555540; }
+  .status-done   { background: #22C55E20; color: #22C55E; border: 1px solid #22C55E40; }
+
+  /* ── REVENUE BARS ── */
+  .revenue-trackers {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .revenue-bar-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .rb-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .rb-amounts {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .rb-current { font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+  .rb-target  { font-size: 0.78rem; color: var(--text-dim); align-self: flex-end; }
+
+  .progress-track {
+    height: 6px;
+    background: #2A2A2A;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+    transition: width 0.6s ease;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .check-item:hover { background: #222; }
+
+  .check-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--gold);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.3;
+  }
+
+  .check-item.checked .check-label {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .checklist-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: var(--dark3);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .cp-label { font-size: 0.72rem; color: var(--text-dim); flex-shrink: 0; }
+  .cp-bar { flex: 1; height: 6px; background: #2A2A2A; border-radius: 100px; overflow: hidden; }
+  .cp-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); border-radius: 100px; transition: width 0.4s; }
+  .cp-count { font-size: 0.72rem; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+
+  /* ── FIDEM TESTS ── */
+  .fidem-tests {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .test-card {
+    background: linear-gradient(135deg, #1A3C6E15 0%, #D4AF3710 100%);
+    border: 1px solid #D4AF3730;
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .test-icon { font-size: 1.6rem; margin-bottom: 8px; }
+  .test-name { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .test-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.4; }
+
+  /* ── ECONOMICS ── */
+  .econ-table th { color: var(--gold-dim); }
+  .econ-table .phase-col { color: var(--gold); font-weight: 700; }
+  .econ-table .fee-col { color: var(--text); font-weight: 600; }
+
+  .calculator-box {
+    margin-top: 20px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .calc-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .calc-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .calc-label { font-size: 0.8rem; color: var(--text-dim); flex-shrink: 0; min-width: 130px; }
+
+  input[type="range"] {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+
+  .calc-output {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .calc-mrr {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc-target-note {
+    font-size: 0.72rem;
+    color: var(--green);
+    font-weight: 600;
+    padding: 3px 10px;
+    background: #22C55E15;
+    border: 1px solid #22C55E30;
+    border-radius: 100px;
+    display: none;
+  }
+
+  .retainer-count-display {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── MARKETING CHECKLIST ── */
+  .marketing-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .mkt-group { }
+
+  .mkt-group-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding-left: 4px;
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 8px;
+  }
+
+  .mkt-items { display: flex; flex-direction: column; gap: 6px; }
+
+  /* ── QUICK LINKS ── */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+
+  .link-card:hover {
+    border-color: var(--gold-dim);
+    background: #1A3C6E15;
+    transform: translateY(-1px);
+  }
+
+  .link-icon { font-size: 1.4rem; }
+  .link-name { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .link-desc { font-size: 0.68rem; color: var(--text-muted); line-height: 1.3; }
+  .link-arrow { font-size: 0.65rem; color: var(--gold-dim); margin-top: auto; }
+
+  /* ── SCOREBOARD ── */
+  .scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) { .scoreboard { grid-template-columns: 1fr; } }
+
+  .score-numbers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .score-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .score-stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .score-stat-value {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .score-stat-value.current { color: var(--green); }
+  .score-stat-value.days { color: var(--blue); font-size: 1.8rem; }
+
+  .score-progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .big-progress-track {
+    height: 24px;
+    background: #1E1E1E;
+    border-radius: 100px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .big-progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+    transition: width 0.8s ease;
+    min-width: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+  }
+
+  .big-progress-pct {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #000;
+    white-space: nowrap;
+  }
+
+  .score-tagline {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.5;
+    padding: 14px 16px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold-dim);
+    border-radius: 6px;
+  }
+
+  .score-tagline strong { color: var(--gold); font-style: normal; }
+
+  /* ── PROSPECT TABLE ACTIONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #0D0D0D;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+  .btn-danger {
+    background: transparent;
+    color: #EF4444;
+    border: 1px solid #EF444440;
+    font-size: 0.65rem;
+    padding: 3px 7px;
+  }
+  .btn-danger:hover { background: #EF444415; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #1A1A1A;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .form-row.full { grid-template-columns: 1fr; }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .form-input {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-size: 0.82rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  .form-input:focus { border-color: var(--gold-dim); }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  /* ── EMPTY ROW ── */
+  .empty-row td {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.75rem;
+  }
+
+  /* ── UTILITY ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0A0A0A;
+    border-top: 1px solid #D4AF3720;
+    padding: 20px 32px;
+    text-align: center;
+  }
+
+  .footer-line1 { font-size: 0.72rem; color: var(--text-dim); letter-spacing: 0.08em; }
+  .footer-line2 { font-size: 0.65rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+  @media (max-width: 600px) {
+    .header { padding: 16px; }
+    .brand-name { font-size: 1.5rem; }
+    .container { padding: 16px 12px 40px; gap: 20px; }
+    .section-body { padding: 14px; }
+    .data-table th, .data-table td { padding: 8px; font-size: 0.75rem; }
+    .fidem-tests { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <div class="header-left">
+    <div class="brand-name">⚖ Fidem Partners</div>
+    <div class="brand-sub">Partners in Good Faith &nbsp;|&nbsp; Legal AI Advisory</div>
+  </div>
+  <div class="header-right">
+    <div class="live-clock" id="liveClock">--:--:-- --</div>
+    <div class="founder-badge">Founder: R.J. Fonseca, Jr. &nbsp;|&nbsp; Bar #26883</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ══════════════════════════════════════════════════
+       SECTION 1: ENGAGEMENT PIPELINE
+  ══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">§ 1 — Engagement Pipeline</div>
+      <div class="section-badge">PRIORITY</div>
+    </div>
+    <div class="section-body">
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Phase</th>
+              <th>Fee</th>
+              <th>Status</th>
+              <th>Deposit</th>
+              <th>Next Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><span class="client-name">Gordon McKernan Injury Attorneys</span></td>
+              <td><span class="phase-badge">Phase 0</span></td>
+              <td><span class="fee-amount">$22,500</span></td>
+              <td><span class="status-pill status-active">🟡 Questionnaire Sent</span></td>
+              <td style="color:var(--text-dim); font-size:0.78rem;">$0 / $11,250</td>
+              <td class="next-action">Follow up Grant Wilkinson — book call</td>
+            </tr>
+            <tr>
+              <td><span class="client-name" style="color:var(--text-muted);">[Prospect 2]</span></td>
+              <td><span class="phase-badge" style="background:#1E1E1E; color:var(--text-muted);">Discovery</span></td>
+              <td style="color:var(--text-muted);">TBD</td>
+              <td><span class="status-pill status-open">⚪ Open</span></td>
+              <td style="color:var(--text-muted);">—</td>
+              <td class="next-action">Book discovery call</td>
+            </tr>
+            <tr>
+              <td><span class="client-name" style="color:var(--text-muted);">[Prospect 3]</span></td>
+              <td><span class="phase-badge" style="background:#1E1E1E; color:var(--text-muted);">Discovery</span></td>
+              <td style="color:var(--text-muted);">TBD</td>
+              <td><span class="status-pill status-open">⚪ Open</span></td>
+              <td style="color:var(--text-muted);">—</td>
+              <td class="next-action">Book discovery call</td>
+            </tr>
+            <tr>
+              <td><span class="client-name" style="color:var(--text-muted);">[Prospect 4]</span></td>
+              <td><span class="phase-badge" style="background:#1E1E1E; color:var(--text-muted);">Discovery</span></td>
+              <td style="color:var(--text-muted);">TBD</td>
+              <td><span class="status-pill status-open">⚪ Open</span></td>
+              <td style="color:var(--text-muted);">—</td>
+              <td class="next-action">Book discovery call</td>
+            </tr>
+            <tr>
+              <td><span class="client-name" style="color:var(--text-muted);">[Prospect 5]</span></td>
+              <td><span class="phase-badge" style="background:#1E1E1E; color:var(--text-muted);">Discovery</span></td>
+              <td style="color:var(--text-muted);">TBD</td>
+              <td><span class="status-pill status-open">⚪ Open</span></td>
+              <td style="color:var(--text-muted);">—</td>
+              <td class="next-action">Book discovery call</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="revenue-trackers">
+        <div class="revenue-bar-item">
+          <div class="rb-label">Phase 0 Revenue</div>
+          <div class="rb-amounts">
+            <div class="rb-current">$0</div>
+            <div class="rb-target">Target $22,500 · 1 engagement</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="revenue-bar-item">
+          <div class="rb-label">Phase 1 Pipeline</div>
+          <div class="rb-amounts">
+            <div class="rb-current">$0</div>
+            <div class="rb-target">Target $75,000</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="revenue-bar-item">
+          <div class="rb-label">Phase 2 MRR</div>
+          <div class="rb-amounts">
+            <div class="rb-current">$0</div>
+            <div class="rb-target">Target $15,000/mo</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SECTION 2: PHASE TRACKER — GORDON McKERNAN
+  ══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">§ 2 — Phase Tracker · Gordon McKernan</div>
+      <div class="section-badge">PHASE 0 ACTIVE</div>
+    </div>
+    <div class="section-body">
+      <div class="checklist-progress" id="gmkProgress">
+        <span class="cp-label">Phase 0 Progress</span>
+        <div class="cp-bar"><div class="cp-fill" id="gmkFill" style="width:0%"></div></div>
+        <span class="cp-count" id="gmkCount">0 / 14</span>
+      </div>
+      <div class="checklist-grid" id="gmkChecklist">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SECTION 3: THE FIVE FIDEM TESTS
+  ══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">§ 3 — The Five Fidem Tests</div>
+      <div class="section-badge">REFERENCE</div>
+    </div>
+    <div class="section-body">
+      <div class="fidem-tests">
+        <div class="test-card">
+          <div class="test-icon">🔒</div>
+          <div class="test-name">Confidentiality Test</div>
+          <div class="test-desc">Does this keep client data under the firm's control?</div>
+        </div>
+        <div class="test-card">
+          <div class="test-icon">✅</div>
+          <div class="test-name">Verification Test</div>
+          <div class="test-desc">Can an attorney verify the output before relying on it?</div>
+        </div>
+        <div class="test-card">
+          <div class="test-icon">⚖️</div>
+          <div class="test-name">Deposition Test</div>
+          <div class="test-desc">Could the Managing Partner explain this on the stand under oath?</div>
+        </div>
+        <div class="test-card">
+          <div class="test-icon">🔄</div>
+          <div class="test-name">Successor Test</div>
+          <div class="test-desc">Could the firm operate without Fidem tomorrow?</div>
+        </div>
+        <div class="test-card">
+          <div class="test-icon">📈</div>
+          <div class="test-name">Margin Test</div>
+          <div class="test-desc">Does this actually return measurable hours to the firm?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SECTION 4: PROSPECT TRACKER
+  ══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">§ 4 — Prospect Tracker</div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="section-badge" id="prospectCount">1 prospect</span>
+        <button class="btn btn-gold" onclick="openProspectModal()">+ Add Prospect</button>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="prospectTable">
+          <thead>
+            <tr>
+              <th>Firm Name</th>
+              <th>Size</th>
+              <th>Practice Area</th>
+              <th>Contact</th>
+              <th>Phone / Email</th>
+              <th>Status</th>
+              <th>Last Touch</th>
+              <th>Next Step</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="prospectTbody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SECTION 5: FIDEM ENGAGEMENT ECONOMICS
+  ══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">§ 5 — Engagement Economics</div>
+      <div class="section-badge">FEE REFERENCE</div>
+    </div>
+    <div class="section-body">
+      <div style="overflow-x:auto;">
+        <table class="data-table econ-table">
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Description</th>
+              <th>Fee</th>
+              <th>Deposit</th>
+              <th>Timeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="phase-col"><span class="phase-badge">Phase 0</span></td>
+              <td>AI Readiness Audit</td>
+              <td class="fee-col">$22,500</td>
+              <td style="color:var(--text-dim);">50% on signature</td>
+              <td style="color:var(--text-dim);">3–4 weeks</td>
+            </tr>
+            <tr>
+              <td class="phase-col"><span class="phase-badge">Phase 1</span></td>
+              <td>Implementation</td>
+              <td class="fee-col">$50,000 – $100,000</td>
+              <td style="color:var(--text-dim);">50% on signature</td>
+              <td style="color:var(--text-dim);">8–14 weeks</td>
+            </tr>
+            <tr>
+              <td class="phase-col"><span class="phase-badge">Phase 2</span></td>
+              <td>Managed Governance Retainer</td>
+              <td class="fee-col">$5,000 – $15,000/mo</td>
+              <td style="color:var(--text-dim);">Monthly</td>
+              <td style="color:var(--text-dim);">Ongoing</td>
+            </tr>
+            <tr>
+              <td class="phase-col"><span class="phase-badge">Phase 3</span></td>
+              <td>Targeted Workflow Build</td>
+              <td class="fee-col">$15,000 – $35,000</td>
+              <td style="color:var(--text-dim);">50% on signature</td>
+              <td style="color:var(--text-dim);">4–6 weeks</td>
+            </tr>
+            <tr>
+              <td class="phase-col"><span class="phase-badge">Phase 4</span></td>
+              <td>CLE / Training</td>
+              <td class="fee-col">$5,000 – $12,500</td>
+              <td style="color:var(--text-dim);">100% on signature</td>
+              <td style="color:var(--text-dim);">1 day</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calculator-box">
+        <div class="calc-title">📊 Phase 2 MRR Calculator</div>
+        <div class="calc-row">
+          <span class="calc-label">Phase 2 Retainers:</span>
+          <input type="range" id="retainerSlider" min="0" max="10" value="0" oninput="updateCalc()">
+          <span class="retainer-count-display" id="retainerCount">0 clients</span>
+        </div>
+        <div class="calc-output">
+          <span style="font-size:0.85rem; color:var(--text-muted);">Monthly Recurring Revenue:</span>
+          <span class="calc-mrr" id="calcMrr">$0</span>
+          <span class="calc-target-note" id="calcTargetNote">🎯 Target achieved!</span>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:8px;">
+          Assumes blended rate of $7,500/retainer · Target: 2 retainers = $15,000/month
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SECTION 6: MARKETING ENGINE STATUS
+  ══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">§ 6 — Marketing Engine Status</div>
+      <div class="section-badge" id="mktBadge">0 / 14 COMPLETE</div>
+    </div>
+    <div class="section-body">
+      <div class="checklist-progress" id="mktProgress">
+        <span class="cp-label">Overall Progress</span>
+        <div class="cp-bar"><div class="cp-fill" id="mktFill" style="width:0%"></div></div>
+        <span class="cp-count" id="mktCount">0 / 14</span>
+      </div>
+      <div class="marketing-sections" id="mktChecklist">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SECTION 7: QUICK LINKS
+  ══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">§ 7 — Quick Links</div>
+      <div class="section-badge">RESOURCES</div>
+    </div>
+    <div class="section-body">
+      <div class="links-grid">
+        <a class="link-card" href="https://spontaneous-rabanadas-510aa9.netlify.app/" target="_blank" rel="noopener">
+          <div class="link-icon">🌐</div>
+          <div class="link-name">Fidem Intake Portal</div>
+          <div class="link-desc">New client questionnaire & onboarding</div>
+          <div class="link-arrow">↗ netlify.app</div>
+        </a>
+        <a class="link-card" href="#" onclick="alert('GMK Proposal — local file reference. Open from workspace documents folder.'); return false;">
+          <div class="link-icon">📄</div>
+          <div class="link-name">GMK Proposal</div>
+          <div class="link-desc">Gordon McKernan Phase 0 SOW & proposal</div>
+          <div class="link-arrow">↗ local reference</div>
+        </a>
+        <a class="link-card" href="#" onclick="alert('LinkedIn Strategy — local file reference.'); return false;">
+          <div class="link-icon">💼</div>
+          <div class="link-name">LinkedIn Strategy</div>
+          <div class="link-desc">Content calendar & growth plan</div>
+          <div class="link-arrow">↗ local reference</div>
+        </a>
+        <a class="link-card" href="#" onclick="alert('Email Engine — local file reference.'); return false;">
+          <div class="link-icon">📧</div>
+          <div class="link-name">Email Engine</div>
+          <div class="link-desc">Cold outreach sequences & templates</div>
+          <div class="link-arrow">↗ local reference</div>
+        </a>
+        <a class="link-card" href="#" onclick="alert('Rate Card — local file reference.'); return false;">
+          <div class="link-icon">💰</div>
+          <div class="link-name">Rate Card</div>
+          <div class="link-desc">Full engagement fee schedule</div>
+          <div class="link-arrow">↗ local reference</div>
+        </a>
+        <a class="link-card" href="https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_1_competence/aba-formal-opinion-512/" target="_blank" rel="noopener">
+          <div class="link-icon">⚖️</div>
+          <div class="link-name">ABA Opinion 512</div>
+          <div class="link-desc">Generative AI competence guidance</div>
+          <div class="link-arrow">↗ americanbar.org</div>
+        </a>
+        <a class="link-card" href="https://rjfonseca2026.github.io/Counselclaw---Dashboard/" target="_blank" rel="noopener">
+          <div class="link-icon">🦅</div>
+          <div class="link-name">Counselclaw Dashboard</div>
+          <div class="link-desc">Standard Law, LLC litigation command center</div>
+          <div class="link-arrow">↗ github.io</div>
+        </a>
+        <a class="link-card" href="https://standard-law.ai" target="_blank" rel="noopener">
+          <div class="link-icon">🏛️</div>
+          <div class="link-name">Standard-law.ai</div>
+          <div class="link-desc">Standard Law, LLC main site</div>
+          <div class="link-arrow">↗ standard-law.ai</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SECTION 8: 30-DAY REVENUE GOAL SCOREBOARD
+  ══════════════════════════════════════════════════ -->
+  <div class="section-card" style="border-color: #D4AF3740;">
+    <div class="section-header" style="background: linear-gradient(90deg, #D4AF3715 0%, transparent 100%);">
+      <div class="section-title" style="font-size:0.75rem;">§ 8 — 30-Day Revenue Goal · June 2026</div>
+      <div class="section-badge" style="background: var(--gold-dim); color: #000;">🎯 SCOREBOARD</div>
+    </div>
+    <div class="section-body">
+      <div class="scoreboard">
+        <div class="score-numbers">
+          <div class="score-stat">
+            <div class="score-stat-label">Target</div>
+            <div class="score-stat-value">$22,500</div>
+          </div>
+          <div class="score-stat">
+            <div class="score-stat-label">Current</div>
+            <div class="score-stat-value current">$0</div>
+          </div>
+          <div class="score-stat">
+            <div class="score-stat-label">Days Remaining in June</div>
+            <div class="score-stat-value days" id="daysRemaining">—</div>
+          </div>
+        </div>
+        <div class="score-progress-section">
+          <div style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Progress to Goal</div>
+          <div class="big-progress-track">
+            <div class="big-progress-fill" id="bigProgressFill" style="width:0%">
+              <span class="big-progress-pct">0%</span>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); margin-top:4px;">
+            <span>$0</span>
+            <span>$22,500</span>
+          </div>
+          <div class="score-tagline">
+            <strong>The one close that changes everything:</strong><br>
+            Gordon McKernan Phase 0 SOW signed. $11,250 deposit. The rest follows.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-line1">© 2026 Fidem Partners, LLC &nbsp;|&nbsp; A Riot Labs Portfolio Company &nbsp;|&nbsp; Partners in Good Faith</div>
+  <div class="footer-line2">R.J. Fonseca, Jr. &nbsp;|&nbsp; Bar #26883 &nbsp;|&nbsp; rjf@standard-law.ai</div>
+</footer>
+
+<!-- ── PROSPECT MODAL ── -->
+<div class="modal-overlay" id="prospectModal">
+  <div class="modal">
+    <div class="modal-title">+ Add Prospect</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Firm Name</label>
+        <input class="form-input" id="pFirm" placeholder="Smith & Jones LLP" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Size</label>
+        <input class="form-input" id="pSize" placeholder="e.g. 10–20 atty" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Practice Area</label>
+        <input class="form-input" id="pPractice" placeholder="e.g. Plaintiff PI" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contact Name</label>
+        <input class="form-input" id="pContact" placeholder="Jane Smith" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" id="pEmail" placeholder="jane@smithjones.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-input" id="pPhone" placeholder="(504) 555-0100" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select class="form-input" id="pStatus">
+          <option value="⚪ Open">⚪ Open</option>
+          <option value="🟡 Active">🟡 Active</option>
+          <option value="🔵 Proposal Sent">🔵 Proposal Sent</option>
+          <option value="🟢 Closed Won">🟢 Closed Won</option>
+          <option value="🔴 Closed Lost">🔴 Closed Lost</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Touch</label>
+        <input class="form-input" id="pLastTouch" placeholder="e.g. May 25, 2026" />
+      </div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group">
+        <label class="form-label">Next Step</label>
+        <input class="form-input" id="pNextStep" placeholder="e.g. Book discovery call" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeProspectModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="saveProspect()">Save Prospect</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   LIVE CLOCK
+════════════════════════════════════════ */
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  document.getElementById('liveClock').textContent =
+    `${String(h12).padStart(2,'0')}:${m}:${s} ${ampm}`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* ════════════════════════════════════════
+   DAYS REMAINING IN JUNE
+════════════════════════════════════════ */
+function updateDaysRemaining() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth(); // 0-indexed; 5 = June
+  let days = 0;
+  if (month === 5) {
+    // Currently in June
+    const lastDay = new Date(year, 6, 0).getDate(); // last day of June
+    days = lastDay - now.getDate();
+  } else if (month < 5) {
+    // Before June — days until end of June
+    const endJune = new Date(year, 6, 0);
+    days = Math.ceil((endJune - now) / (1000 * 60 * 60 * 24));
+  } else {
+    days = 0;
+  }
+  document.getElementById('daysRemaining').textContent = days > 0 ? days : '0';
+}
+updateDaysRemaining();
+
+/* ════════════════════════════════════════
+   GMK PHASE 0 CHECKLIST
+════════════════════════════════════════ */
+const gmkItems = [
+  'SOW and NDA executed',
+  '$11,250 deposit received',
+  'Managing Partner interview (90 min)',
+  'Practice group interviews scheduled',
+  'IT/ops session scheduled',
+  'Tools inventory sweep completed',
+  'Shadow AI assessment completed',
+  'Workflow maps completed',
+  'Use-case ROI/risk 2x2 produced',
+  'Phase 0 Final Report drafted',
+  'Internal MD review completed',
+  'Findings presentation delivered',
+  '$11,250 final payment received',
+  'Phase 1 proposal sent',
+];
+
+function renderGmkChecklist() {
+  const container = document.getElementById('gmkChecklist');
+  container.innerHTML = '';
+  let checked = 0;
+  gmkItems.forEach((item, i) => {
+    const key = `gmk_${i}`;
+    const isChecked = localStorage.getItem(key) === '1';
+    if (isChecked) checked++;
+    const div = document.createElement('div');
+    div.className = 'check-item' + (isChecked ? ' checked' : '');
+    div.innerHTML = `
+      <input type="checkbox" id="${key}" ${isChecked ? 'checked' : ''}>
+      <label class="check-label" for="${key}">${item}</label>
+    `;
+    div.querySelector('input').addEventListener('change', function() {
+      localStorage.setItem(key, this.checked ? '1' : '0');
+      renderGmkChecklist();
+    });
+    container.appendChild(div);
+  });
+  const pct = Math.round((checked / gmkItems.length) * 100);
+  document.getElementById('gmkFill').style.width = pct + '%';
+  document.getElementById('gmkCount').textContent = `${checked} / ${gmkItems.length}`;
+}
+renderGmkChecklist();
+
+/* ════════════════════════════════════════
+   MARKETING ENGINE CHECKLIST
+════════════════════════════════════════ */
+const mktGroups = [
+  {
+    label: 'LinkedIn',
+    items: [
+      'Profile optimized (headline, about, featured)',
+      'First 5 posts published',
+      '30-day content calendar started',
+      'First LinkedIn article published',
+    ]
+  },
+  {
+    label: 'Email',
+    items: [
+      'Fidem Brief newsletter Issue 1 sent',
+      'Cold email sequence 1 launched',
+      '100 prospects in pipeline',
+      'First discovery call from cold outreach',
+    ]
+  },
+  {
+    label: 'Ads',
+    items: [
+      'LinkedIn ads campaign live ($2,000/month)',
+      'Google Search campaign live ($1,000/month)',
+    ]
+  },
+  {
+    label: 'Speaking',
+    items: [
+      'LSBA speaker submission sent',
+      'First podcast pitch sent',
+    ]
+  },
+  {
+    label: 'PR',
+    items: [
+      'Launch press release published on JD Supra',
+      'First case study published (anonymized GMK)',
+    ]
+  },
+];
+
+function renderMktChecklist() {
+  const container = document.getElementById('mktChecklist');
+  container.innerHTML = '';
+  let totalChecked = 0;
+  let totalItems = 0;
+
+  mktGroups.forEach((group, gi) => {
+    totalItems += group.items.length;
+    const groupDiv = document.createElement('div');
+    groupDiv.className = 'mkt-group';
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'mkt-group-label';
+    labelDiv.textContent = group.label;
+    groupDiv.appendChild(labelDiv);
+
+    const itemsDiv = document.createElement('div');
+    itemsDiv.className = 'mkt-items';
+
+    group.items.forEach((item, ii) => {
+      const key = `mkt_${gi}_${ii}`;
+      const isChecked = localStorage.getItem(key) === '1';
+      if (isChecked) totalChecked++;
+
+      const div = document.createElement('div');
+      div.className = 'check-item' + (isChecked ? ' checked' : '');
+      div.innerHTML = `
+        <input type="checkbox" id="${key}" ${isChecked ? 'checked' : ''}>
+        <label class="check-label" for="${key}">${item}</label>
+      `;
+      div.querySelector('input').addEventListener('change', function() {
+        localStorage.setItem(key, this.checked ? '1' : '0');
+        renderMktChecklist();
+      });
+      itemsDiv.appendChild(div);
+    });
+
+    groupDiv.appendChild(itemsDiv);
+    container.appendChild(groupDiv);
+  });
+
+  const pct = Math.round((totalChecked / totalItems) * 100);
+  document.getElementById('mktFill').style.width = pct + '%';
+  document.getElementById('mktCount').textContent = `${totalChecked} / ${totalItems}`;
+  document.getElementById('mktBadge').textContent = `${totalChecked} / ${totalItems} COMPLETE`;
+}
+renderMktChecklist();
+
+/* ════════════════════════════════════════
+   PHASE 2 MRR CALCULATOR
+════════════════════════════════════════ */
+function updateCalc() {
+  const n = parseInt(document.getElementById('retainerSlider').value);
+  const mrr = n * 7500;
+  const fmt = mrr.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  document.getElementById('calcMrr').textContent = fmt;
+  document.getElementById('retainerCount').textContent = `${n} client${n !== 1 ? 's' : ''}`;
+  const note = document.getElementById('calcTargetNote');
+  note.style.display = mrr >= 15000 ? 'inline-flex' : 'none';
+}
+updateCalc();
+
+/* ════════════════════════════════════════
+   PROSPECT TRACKER
+════════════════════════════════════════ */
+const defaultProspects = [
+  {
+    firm: 'Gordon McKernan Injury Attorneys',
+    size: '50+ atty',
+    practice: 'Plaintiff PI',
+    contact: 'Grant Wilkinson',
+    phone: '618-946-7356',
+    email: 'gwilkinson@getgordon.com',
+    status: '🟡 Active',
+    lastTouch: 'Questionnaire sent',
+    nextStep: 'Follow up call',
+  }
+];
+
+function getProspects() {
+  try {
+    const stored = localStorage.getItem('fidem_prospects');
+    if (stored) return JSON.parse(stored);
+  } catch(e) {}
+  return defaultProspects;
+}
+
+function saveProspects(data) {
+  localStorage.setItem('fidem_prospects', JSON.stringify(data));
+}
+
+function statusClass(s) {
+  if (s.includes('Active')) return 'status-active';
+  if (s.includes('Won')) return 'status-done';
+  if (s.includes('Lost')) return 'status-done';
+  return 'status-open';
+}
+
+function renderProspects() {
+  const prospects = getProspects();
+  const tbody = document.getElementById('prospectTbody');
+  tbody.innerHTML = '';
+
+  prospects.forEach((p, i) => {
+    const tr = document.createElement('tr');
+    if (i === 0) tr.className = 'highlight-row';
+    tr.innerHTML = `
+      <td><span class="client-name">${escHtml(p.firm)}</span></td>
+      <td style="color:var(--text-dim);">${escHtml(p.size)}</td>
+      <td style="color:var(--text-dim);">${escHtml(p.practice)}</td>
+      <td style="color:var(--text-dim);">${escHtml(p.contact)}</td>
+      <td style="font-size:0.75rem; color:var(--text-dim);">${escHtml(p.email)}<br>${escHtml(p.phone)}</td>
+      <td><span class="status-pill ${statusClass(p.status)}">${escHtml(p.status)}</span></td>
+      <td style="color:var(--text-dim); font-size:0.78rem;">${escHtml(p.lastTouch)}</td>
+      <td class="next-action">${escHtml(p.nextStep)}</td>
+      <td>
+        ${i > 0 ? `<button class="btn btn-danger" onclick="deleteProspect(${i})">✕</button>` : ''}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Empty placeholder rows
+  const emptyRows = Math.max(0, 9 - prospects.length);
+  for (let j = 0; j < emptyRows; j++) {
+    const tr = document.createElement('tr');
+    tr.className = 'empty-row';
+    tr.innerHTML = `<td colspan="9" style="text-align:center; padding:10px 12px; color:var(--text-muted);">— open slot —</td>`;
+    tbody.appendChild(tr);
+  }
+
+  document.getElementById('prospectCount').textContent = `${prospects.length} prospect${prospects.length !== 1 ? 's' : ''}`;
+}
+
+function deleteProspect(i) {
+  const prospects = getProspects();
+  prospects.splice(i, 1);
+  saveProspects(prospects);
+  renderProspects();
+}
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+renderProspects();
+
+/* ── MODAL ── */
+function openProspectModal() {
+  document.getElementById('prospectModal').classList.add('open');
+  document.getElementById('pFirm').focus();
+}
+
+function closeProspectModal() {
+  document.getElementById('prospectModal').classList.remove('open');
+  ['pFirm','pSize','pPractice','pContact','pEmail','pPhone','pLastTouch','pNextStep'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('pStatus').value = '⚪ Open';
+}
+
+function saveProspect() {
+  const firm = document.getElementById('pFirm').value.trim();
+  if (!firm) { alert('Please enter a firm name.'); return; }
+  const prospect = {
+    firm,
+    size: document.getElementById('pSize').value.trim(),
+    practice: document.getElementById('pPractice').value.trim(),
+    contact: document.getElementById('pContact').value.trim(),
+    email: document.getElementById('pEmail').value.trim(),
+    phone: document.getElementById('pPhone').value.trim(),
+    status: document.getElementById('pStatus').value,
+    lastTouch: document.getElementById('pLastTouch').value.trim(),
+    nextStep: document.getElementById('pNextStep').value.trim(),
+  };
+  const prospects = getProspects();
+  prospects.push(prospect);
+  saveProspects(prospects);
+  renderProspects();
+  closeProspectModal();
+}
+
+// Close modal on overlay click
+document.getElementById('prospectModal').addEventListener('click', function(e) {
+  if (e.target === this) closeProspectModal();
+});
+
+// ESC key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeProspectModal();
+});
+</script>
+</body>
+</html>
