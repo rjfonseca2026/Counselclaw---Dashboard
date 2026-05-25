@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counselclaw — Master Dashboard</title>
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0D0D0D;
+      --card:      #1a1a1a;
+      --border:    #2a2a2a;
+      --navy:      #1A3C6E;
+      --navy-lt:   #2254a0;
+      --gold:      #D4AF37;
+      --gold-lt:   #f0cc55;
+      --text:      #e8e8e8;
+      --muted:     #888;
+      --green:     #2ecc71;
+      --yellow:    #f1c40f;
+      --red:       #e74c3c;
+      --gray:      #555;
+      --radius:    10px;
+      --shadow:    0 4px 24px rgba(0,0,0,0.5);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--gold); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--gold-lt); text-decoration: underline; }
+
+    /* ─── LAYOUT ────────────────────────────────────────────────────────────── */
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+    /* ─── HEADER ────────────────────────────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #0a1628 0%, var(--navy) 60%, #0f2040 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 28px 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.7);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-block { display: flex; flex-direction: column; gap: 2px; }
+    .brand-logo {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      background: linear-gradient(90deg, var(--gold) 0%, #fff8dc 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #aac4e8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .header-clock {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+    #live-clock {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+    }
+    #live-date {
+      font-size: 0.82rem;
+      color: #8aafcf;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── NAV PILLS ─────────────────────────────────────────────────────────── */
+    .nav-pills {
+      background: #111;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 0 20px;
+    }
+    .nav-pills a {
+      display: inline-block;
+      padding: 10px 18px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav-pills a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* ─── SECTIONS ───────────────────────────────────────────────────────────── */
+    .section { padding: 40px 0 10px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-number {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .section-meta {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ─── CARDS ──────────────────────────────────────────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--navy);
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--navy-lt);
+      box-shadow: 0 8px 40px rgba(26,60,110,0.35);
+    }
+    .card.gold-accent::before { background: var(--gold); }
+    .card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .status-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+    .badge-green  { background: rgba(46,204,113,0.15); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+    .badge-yellow { background: rgba(241,196,15,0.15);  color: #f1c40f;  border: 1px solid rgba(241,196,15,0.3); }
+    .badge-red    { background: rgba(231,76,60,0.15);   color: #e74c3c;  border: 1px solid rgba(231,76,60,0.3); }
+    .badge-gray   { background: rgba(85,85,85,0.2);     color: #aaa;     border: 1px solid rgba(85,85,85,0.3); }
+
+    .card-detail { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .card-detail strong { color: #ccc; }
+    .card-detail .highlight { color: var(--gold); font-weight: 600; }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .card-link {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: rgba(26,60,110,0.4);
+      border: 1px solid rgba(26,60,110,0.7);
+      color: #aac4e8;
+      letter-spacing: 0.03em;
+      transition: background .2s, color .2s;
+      cursor: pointer;
+    }
+    .card-link:hover {
+      background: var(--navy);
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* ─── TABLES ─────────────────────────────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    thead tr {
+      background: var(--navy);
+      color: var(--gold);
+    }
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    tbody tr {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #222; }
+    tbody td {
+      padding: 12px 16px;
+      vertical-align: middle;
+    }
+    .priority-high   { color: #e74c3c; font-weight: 700; }
+    .priority-medium { color: #f1c40f; font-weight: 600; }
+    .priority-low    { color: #2ecc71; font-weight: 500; }
+    .matter-name { font-weight: 600; color: #e8e8e8; }
+    .forum      { color: var(--muted); font-size: 0.77rem; }
+    .deadline   { color: #f1c40f; font-weight: 500; }
+    .total-row td { background: #141414; font-weight: 700; color: var(--gold); }
+
+    /* ─── PROGRESS BAR ───────────────────────────────────────────────────────── */
+    .progress-block { margin-top: 20px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-label .pct { color: var(--gold); font-weight: 700; }
+    .progress-bar-outer {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      height: 12px;
+      overflow: hidden;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+      transition: width 1s ease;
+      min-width: 2px;
+    }
+
+    /* ─── CONTACTS ───────────────────────────────────────────────────────────── */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: transform .2s, border-color .2s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .contact-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy-lt);
+    }
+    .contact-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .contact-role {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .contact-info {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .contact-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ─── CHECKLIST ──────────────────────────────────────────────────────────── */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .checklist-week {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .week-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .checklist-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--navy-lt);
+      border-radius: 3px;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background .15s, border-color .15s;
+      position: relative;
+    }
+    .checklist-item input[type="checkbox"]:checked {
+      background: var(--navy);
+      border-color: var(--gold);
+    }
+    .checklist-item input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      top: -2px;
+      left: 2px;
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .checklist-item label {
+      font-size: 0.82rem;
+      color: #ccc;
+      cursor: pointer;
+      line-height: 1.4;
+      transition: color .15s;
+    }
+    .checklist-item input:checked + label {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* ─── TRIATHLON ──────────────────────────────────────────────────────────── */
+    .tri-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+    .tri-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tri-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .tri-days {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .tri-days-label { font-size: 0.72rem; color: var(--muted); margin-top: -4px; }
+    .tri-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tri-stat { display: flex; flex-direction: column; }
+    .tri-stat-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .tri-stat-val { font-size: 0.92rem; font-weight: 600; color: #e8e8e8; }
+    .workout-today {
+      background: rgba(26,60,110,0.3);
+      border: 1px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .workout-icon { font-size: 1.6rem; }
+    .workout-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .workout-name { font-size: 1rem; font-weight: 700; color: var(--gold); }
+
+    /* ─── QUICK LINKS ────────────────────────────────────────────────────────── */
+    .quicklinks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .quicklink-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform .2s, border-color .2s, background .2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .quicklink-card:hover {
+      transform: translateY(-3px);
+      background: #222;
+      border-color: var(--gold);
+      text-decoration: none;
+    }
+    .quicklink-icon { font-size: 1.6rem; }
+    .quicklink-name { font-size: 0.8rem; font-weight: 700; color: #ddd; }
+    .quicklink-url  { font-size: 0.68rem; color: var(--muted); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────────────────── */
+    footer {
+      margin-top: 50px;
+      background: #111;
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    footer span { color: var(--gold); }
+    #last-updated { color: #666; margin-top: 4px; display: block; }
+
+    /* ─── DIVIDER ─────────────────────────────────────────────────────────────── */
+    .divider { height: 1px; background: var(--border); margin: 0 0 6px; }
+
+    /* ─── PRINT STYLES ───────────────────────────────────────────────────────── */
+    @media print {
+      body { background: #fff; color: #000; }
+      header { position: relative; background: #1A3C6E; }
+      .card, .checklist-week, .tri-block, .quicklink-card {
+        background: #f9f9f9; border: 1px solid #ccc;
+      }
+      .nav-pills { display: none; }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .brand-logo { font-size: 1.7rem; }
+      #live-clock { font-size: 1.3rem; }
+      .card-grid, .checklist-grid, .contacts-grid, .quicklinks-grid {
+        grid-template-columns: 1fr;
+      }
+      .tri-days { font-size: 1.6rem; }
+    }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--navy); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════════════ -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-logo">⚖ COUNSELCLAW</div>
+        <div class="brand-sub">Master Dashboard — R.J. Fonseca, Jr.</div>
+      </div>
+      <div class="header-clock">
+        <div id="live-clock">00:00:00</div>
+        <div id="live-date">Loading…</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════════════ -->
+<nav class="nav-pills">
+  <a href="#companies">Companies</a>
+  <a href="#matters">Legal Matters</a>
+  <a href="#seedround">Seed Round</a>
+  <a href="#fidem">Fidem Pipeline</a>
+  <a href="#contacts">Contacts</a>
+  <a href="#checklist">30-Day Checklist</a>
+  <a href="#triathlon">Triathlon</a>
+  <a href="#quicklinks">Quick Links</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════════════════════════ -->
+<main class="container">
+
+  <!-- ── SECTION 1: COMPANIES ─────────────────────────────────── -->
+  <section class="section" id="companies">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <span class="section-title">Active Companies</span>
+      <span class="section-meta">6 entities</span>
+    </div>
+
+    <div class="card-grid">
+
+      <!-- DRONE INSTITUTE -->
+      <div class="card gold-accent">
+        <div class="card-header-row">
+          <div class="card-title">🚁 Drone Institute, Inc.</div>
+          <span class="status-badge badge-green">🟢 ACTIVE</span>
+        </div>
+        <div class="card-detail">Seed Round Open</div>
+        <div class="card-detail"><strong>Revenue:</strong> <span class="highlight">$608,932</span> (2025)</div>
+        <div class="card-detail"><strong>Round:</strong> $10M @ $60M cap — <span class="highlight">June 30 close</span></div>
+        <div class="card-detail"><strong>CEO:</strong> George Femmer</div>
+        <div class="card-detail"><strong>Web:</strong> <a href="https://droneinstitute.ai" target="_blank">droneinstitute.ai</a></div>
+        <div class="card-links">
+          <a class="card-link" href="#seedround">Data Room</a>
+          <a class="card-link" href="#seedround">Investors</a>
+          <a class="card-link" href="#seedround">Cap Table</a>
+        </div>
+      </div>
+
+      <!-- STANDARDLAW -->
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">⚖ StandardLaw</div>
+          <span class="status-badge badge-green">🟢 ACTIVE</span>
+        </div>
+        <div class="card-detail">Operating</div>
+        <div class="card-detail"><strong>Address:</strong> 921 Kaliste Saloom Rd., Lafayette, LA 70508</div>
+        <div class="card-detail"><strong>Email:</strong> <a href="mailto:rjf@standard-law.ai">rjf@standard-law.ai</a></div>
+        <div class="card-detail"><strong>Web:</strong> <a href="https://standard-law.ai" target="_blank">standard-law.ai</a></div>
+        <div class="card-links">
+          <a class="card-link" href="#matters">Active Matters</a>
+          <a class="card-link" href="https://app.clio.com" target="_blank">Clio</a>
+          <a class="card-link" href="#contacts">Clients</a>
+        </div>
+      </div>
+
+      <!-- FIDEM PARTNERS -->
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">🤝 Fidem Partners</div>
+          <span class="status-badge badge-yellow">🟡 LAUNCH</span>
+        </div>
+        <div class="card-detail">First Client Active</div>
+        <div class="card-detail"><strong>Client:</strong> Gordon McKernan Injury Attorneys</div>
+        <div class="card-detail"><strong>Phase 0:</strong> <span class="highlight">$22,500</span> — in progress</div>
+        <div class="card-detail"><strong>Email:</strong> <a href="mailto:rjf@standard-law.ai">rjf@standard-law.ai</a></div>
+        <div class="card-links">
+          <a class="card-link" href="https://spontaneous-rabanadas-510aa9.netlify.app/" target="_blank">Questionnaire Portal</a>
+          <a class="card-link" href="#fidem">GMK Proposal</a>
+          <a class="card-link" href="#fidem">Marketing Engine</a>
+        </div>
+      </div>
+
+      <!-- RIOT LABS -->
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">⚡ Riot Labs, LLC</div>
+          <span class="status-badge badge-green">🟢 ACTIVE</span>
+        </div>
+        <div class="card-detail">Holding Company</div>
+        <div class="card-detail"><strong>Portfolio:</strong> DI · U.S. Drones · Dorset · Panta Rhei · DMR · PAIV</div>
+        <div class="card-detail"><strong>Co-Founder:</strong> Lyle Theriot</div>
+        <div class="card-links">
+          <a class="card-link" href="#companies">Portfolio Overview</a>
+          <a class="card-link" href="#companies">Family Office Plan</a>
+        </div>
+      </div>
+
+      <!-- U.S. DRONES -->
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">🛸 U.S. Drones, Inc.</div>
+          <span class="status-badge badge-yellow">🟡 DEVELOPMENT</span>
+        </div>
+        <div class="card-detail">NDAA-compliant hardware</div>
+        <div class="card-detail"><strong>Web:</strong> <a href="https://usdrone.com" target="_blank">usdrone.com</a></div>
+        <div class="card-links">
+          <a class="card-link" href="https://usdrone.com" target="_blank">Website</a>
+          <a class="card-link" href="https://usdrone.com" target="_blank">Product Specs</a>
+        </div>
+      </div>
+
+      <!-- STANDARD TITLE -->
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">🏠 Standard Title</div>
+          <span class="status-badge badge-green">🟢 ACTIVE</span>
+        </div>
+        <div class="card-detail">Louisiana title company</div>
+        <div class="card-links">
+          <a class="card-link" href="#matters">Active Closings</a>
+          <a class="card-link" href="https://qualia.com" target="_blank">Qualia</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SECTION 2: LEGAL MATTERS ─────────────────────────────── -->
+  <section class="section" id="matters">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <span class="section-title">Active Legal Matters</span>
+      <span class="section-meta">4 matters</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Matter</th>
+            <th>Court / Forum</th>
+            <th>Status</th>
+            <th>Next Deadline</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="matter-name">Skapa Holdings v. Drone Institute</div>
+            </td>
+            <td><span class="forum">AAA Case 01-25-0005-1224</span></td>
+            <td><span class="status-badge badge-red">🔴 ACTIVE</span></td>
+            <td><span class="deadline">Amended Counterclaims — May 29</span></td>
+            <td><span class="priority-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="matter-name">M&amp;M Oil Tools</div>
+            </td>
+            <td><span class="forum">C-20240742, Div. G<br>Judge Hulin, 15th JDC</span></td>
+            <td><span class="status-badge badge-yellow">🟡 ACTIVE</span></td>
+            <td><span class="deadline">Monitor</span></td>
+            <td><span class="priority-medium">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="matter-name">Harris v. Harris</div>
+            </td>
+            <td><span class="forum">No. 2023-144, Div. G-1</span></td>
+            <td><span class="status-badge badge-yellow">🟡 PENDING</span></td>
+            <td><span class="deadline">Attorney's Fees</span></td>
+            <td><span class="priority-medium">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="matter-name">Yousef-Abuhijleh Closing</div>
+            </td>
+            <td><span class="forum">Lafayette Parish</span></td>
+            <td><span class="status-badge badge-green">🟢 CLOSED</span></td>
+            <td><span class="deadline">Record Memorandum</span></td>
+            <td><span class="priority-low">LOW</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── SECTION 3: SEED ROUND ─────────────────────────────────── -->
+  <section class="section" id="seedround">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <span class="section-title">DI Seed Round Tracker</span>
+      <span class="section-meta">$10M Target — Close: June 30, 2026</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Investor</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Next Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Georges Antoun</strong></td>
+            <td><span class="highlight" style="color:var(--gold)">$2,000,000</span></td>
+            <td><span class="status-badge badge-yellow">🟡 Term Sheet Sent</span></td>
+            <td>Get verbal yes + wire date</td>
+          </tr>
+          <tr>
+            <td><strong>John Gatling</strong></td>
+            <td><span class="highlight" style="color:var(--gold)">$2,000,000</span></td>
+            <td><span class="status-badge badge-yellow">🟡 Term Sheet Sent</span></td>
+            <td>Call — Board Seat 5</td>
+          </tr>
+          <tr>
+            <td><strong>Michael Frailey</strong></td>
+            <td><span class="highlight" style="color:var(--gold)">$2,000,000</span></td>
+            <td><span class="status-badge badge-yellow">🟡 Term Sheet Sent</span></td>
+            <td>Call — Board Seat 4</td>
+          </tr>
+          <tr>
+            <td><strong>Tom Anderson / Cactus Bayou</strong></td>
+            <td><span class="highlight" style="color:var(--gold)">$500,000</span></td>
+            <td><span class="status-badge badge-yellow">🟡 SAFE Drafted</span></td>
+            <td>Execute SAFE</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total Committed</td>
+            <td>$0</td>
+            <td colspan="2" style="color:var(--muted)">—</td>
+          </tr>
+          <tr class="total-row">
+            <td>Target</td>
+            <td>$10,000,000</td>
+            <td colspan="2" style="color:var(--muted)">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-label">
+        <span>$0 committed of $10,000,000 target</span>
+        <span class="pct" id="seed-pct">0%</span>
+      </div>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="seed-bar" style="width: 0%"></div>
+      </div>
+      <div style="font-size:0.73rem; color:var(--muted); margin-top:8px;">
+        Pipeline: $6.5M in term sheets + $500K SAFE — <strong style="color:#f1c40f">$7M in active discussions</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 4: FIDEM PIPELINE ─────────────────────────────── -->
+  <section class="section" id="fidem">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <span class="section-title">Fidem Partners Pipeline</span>
+      <span class="section-meta">Law Firm AI Consulting</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Stage</th>
+            <th>Fee</th>
+            <th>Status</th>
+            <th>Next Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gordon McKernan Injury Attorneys</strong></td>
+            <td>Phase 0</td>
+            <td><span style="color:var(--gold); font-weight:700">$22,500</span></td>
+            <td><span class="status-badge badge-yellow">🟡 Questionnaire Sent</span></td>
+            <td>Follow up Grant Wilkinson</td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted); font-style:italic">[Prospect 2]</td>
+            <td>Discovery</td>
+            <td>TBD</td>
+            <td><span class="status-badge badge-gray">⚪ Open</span></td>
+            <td>Book call</td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted); font-style:italic">[Prospect 3]</td>
+            <td>Discovery</td>
+            <td>TBD</td>
+            <td><span class="status-badge badge-gray">⚪ Open</span></td>
+            <td>Book call</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── SECTION 5: KEY CONTACTS ───────────────────────────────── -->
+  <section class="section" id="contacts">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <span class="section-title">Key Contacts</span>
+      <span class="section-meta">8 contacts</span>
+    </div>
+
+    <div class="contacts-grid">
+
+      <div class="contact-card">
+        <div class="contact-avatar">GF</div>
+        <div class="contact-name">George Femmer</div>
+        <div class="contact-role">CEO — Drone Institute</div>
+        <div class="contact-info"><a href="mailto:george@droneinstitute.ai">george@droneinstitute.ai</a></div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-avatar">LT</div>
+        <div class="contact-name">Lyle Theriot</div>
+        <div class="contact-role">Co-Founder — Riot Labs</div>
+        <div class="contact-info"><a href="mailto:lyle@theriotgroup.org">lyle@theriotgroup.org</a></div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-avatar">GA</div>
+        <div class="contact-name">Georges Antoun</div>
+        <div class="contact-role">Investor — DI Seed Round</div>
+        <div class="contact-info" style="color:var(--muted)">Contact pending</div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-avatar">JG</div>
+        <div class="contact-name">John Gatling</div>
+        <div class="contact-role">Board Seat 5 — Drone Institute</div>
+        <div class="contact-info" style="color:var(--muted)">Contact pending</div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-avatar">MF</div>
+        <div class="contact-name">Michael Frailey</div>
+        <div class="contact-role">Board Seat 4 — Drone Institute</div>
+        <div class="contact-info" style="color:var(--muted)">Tulane classmate · mfrailey</div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-avatar">GW</div>
+        <div class="contact-name">Grant Wilkinson</div>
+        <div class="contact-role">Gordon McKernan Injury Attorneys</div>
+        <div class="contact-info">
+          <a href="mailto:gwilkinson@getgordon.com">gwilkinson@getgordon.com</a><br>
+          <a href="tel:6189467356">618-946-7356</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-avatar">ML</div>
+        <div class="contact-name">Marc Landry</div>
+        <div class="contact-role">Advisor — Riot Labs</div>
+        <div class="contact-info" style="color:var(--muted)">Contact pending</div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-avatar">AB</div>
+        <div class="contact-name">Aaron Burns</div>
+        <div class="contact-role">Board Seat 3 — Drone Institute</div>
+        <div class="contact-info" style="color:var(--muted)">Contact pending</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SECTION 6: 30-DAY CHECKLIST ──────────────────────────── -->
+  <section class="section" id="checklist">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <span class="section-title">30-Day Priority Checklist</span>
+      <span class="section-meta" style="cursor:pointer; color:var(--gold)" onclick="resetChecklist()">↺ Reset All</span>
+    </div>
+
+    <div class="checklist-grid">
+
+      <!-- WEEK 1 -->
+      <div class="checklist-week">
+        <div class="week-title">Week 1 — Close The Money 💰</div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c1" onchange="saveChecks()">
+          <label for="c1">Call Antoun — term sheet verbal yes</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c2" onchange="saveChecks()">
+          <label for="c2">Call Lyle — debrief Antoun, align on Gatling</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c3" onchange="saveChecks()">
+          <label for="c3">Call Gatling — Board Seat 5</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c4" onchange="saveChecks()">
+          <label for="c4">Call Anderson — $500K SAFE execution</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c5" onchange="saveChecks()">
+          <label for="c5">Call Frailey — "This one is ours"</label>
+        </div>
+      </div>
+
+      <!-- WEEK 2 -->
+      <div class="checklist-week">
+        <div class="week-title">Week 2 — Close Gordon McKernan 🤝</div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c6" onchange="saveChecks()">
+          <label for="c6">Follow up Grant Wilkinson — book call</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c7" onchange="saveChecks()">
+          <label for="c7">Research GMK — personalize proposal</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c8" onchange="saveChecks()">
+          <label for="c8">Pitch call with managing partner</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c9" onchange="saveChecks()">
+          <label for="c9">Send Phase 0 SOW</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c10" onchange="saveChecks()">
+          <label for="c10">Chase deposit — $11,250</label>
+        </div>
+      </div>
+
+      <!-- WEEK 3 -->
+      <div class="checklist-week">
+        <div class="week-title">Week 3 — Open Fidem Pipeline 🚀</div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c11" onchange="saveChecks()">
+          <label for="c11">Identify 5 Louisiana firm prospects</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c12" onchange="saveChecks()">
+          <label for="c12">3 discovery calls booked</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c13" onchange="saveChecks()">
+          <label for="c13">2 proposals in pipeline</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c14" onchange="saveChecks()">
+          <label for="c14">DI — push to $5M closed</label>
+        </div>
+      </div>
+
+      <!-- WEEK 4 -->
+      <div class="checklist-week">
+        <div class="week-title">Week 4 — Compound 📈</div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c15" onchange="saveChecks()">
+          <label for="c15">Second Fidem engagement signed</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c16" onchange="saveChecks()">
+          <label for="c16">DI seed round — June 30 push</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c17" onchange="saveChecks()">
+          <label for="c17">LinkedIn first 5 posts published</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="c18" onchange="saveChecks()">
+          <label for="c18">LSBA speaker submission sent</label>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SECTION 7: TRIATHLON ──────────────────────────────────── -->
+  <section class="section" id="triathlon">
+    <div class="section-header">
+      <span class="section-number">07</span>
+      <span class="section-title">Triathlon Tracker</span>
+      <span class="section-meta">Half Ironman — Oct 4, 2026</span>
+    </div>
+
+    <div class="tri-block">
+      <div class="tri-header">
+        <div>
+          <div class="tri-title">🏊 🚴 🏃 HALF IRONMAN — October 4, 2026</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Race day countdown</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tri-days" id="tri-days">—</div>
+          <div class="tri-days-label">days remaining</div>
+        </div>
+      </div>
+
+      <div class="tri-stats">
+        <div class="tri-stat">
+          <span class="tri-stat-label">Swim</span>
+          <span class="tri-stat-val">1.9 km</span>
+        </div>
+        <div class="tri-stat">
+          <span class="tri-stat-label">Bike</span>
+          <span class="tri-stat-val">90 km</span>
+        </div>
+        <div class="tri-stat">
+          <span class="tri-stat-label">Run</span>
+          <span class="tri-stat-val">21.1 km</span>
+        </div>
+        <div class="tri-stat">
+          <span class="tri-stat-label">Target Time</span>
+          <span class="tri-stat-val">5:40 – 6:45</span>
+        </div>
+      </div>
+
+      <div class="workout-today" id="workout-block">
+        <div class="workout-icon" id="workout-icon">🏊</div>
+        <div>
+          <div class="workout-label">Today's Workout</div>
+          <div class="workout-name" id="workout-name">Loading…</div>
+        </div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-label">
+          <span>Training Progress — <span id="weeks-elapsed">0</span> of 19 weeks</span>
+          <span class="pct" id="tri-pct">0%</span>
+        </div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="tri-bar" style="width: 0%"></div>
+        </div>
+        <div style="font-size:0.73rem; color:var(--muted); margin-top:6px;">
+          Training window: ~19 weeks to race day
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 8: QUICK LINKS ─────────────────────────────────── -->
+  <section class="section" id="quicklinks">
+    <div class="section-header">
+      <span class="section-number">08</span>
+      <span class="section-title">Quick Links</span>
+    </div>
+
+    <div class="quicklinks-grid">
+      <a class="quicklink-card" href="https://droneinstitute.ai" target="_blank">
+        <div class="quicklink-icon">🚁</div>
+        <div class="quicklink-name">Drone Institute</div>
+        <div class="quicklink-url">droneinstitute.ai</div>
+      </a>
+      <a class="quicklink-card" href="https://standard-law.ai" target="_blank">
+        <div class="quicklink-icon">⚖</div>
+        <div class="quicklink-name">StandardLaw</div>
+        <div class="quicklink-url">standard-law.ai</div>
+      </a>
+      <a class="quicklink-card" href="https://spontaneous-rabanadas-510aa9.netlify.app/" target="_blank">
+        <div class="quicklink-icon">🤝</div>
+        <div class="quicklink-name">Fidem Portal</div>
+        <div class="quicklink-url">netlify.app</div>
+      </a>
+      <a class="quicklink-card" href="https://usdrone.com" target="_blank">
+        <div class="quicklink-icon">🛸</div>
+        <div class="quicklink-name">U.S. Drones</div>
+        <div class="quicklink-url">usdrone.com</div>
+      </a>
+      <a class="quicklink-card" href="https://app.clio.com" target="_blank">
+        <div class="quicklink-icon">📋</div>
+        <div class="quicklink-name">Clio</div>
+        <div class="quicklink-url">app.clio.com</div>
+      </a>
+      <a class="quicklink-card" href="https://dropbox.com" target="_blank">
+        <div class="quicklink-icon">📦</div>
+        <div class="quicklink-name">Dropbox</div>
+        <div class="quicklink-url">dropbox.com</div>
+      </a>
+      <a class="quicklink-card" href="https://app.netlify.com" target="_blank">
+        <div class="quicklink-icon">🌐</div>
+        <div class="quicklink-name">Netlify</div>
+        <div class="quicklink-url">app.netlify.com</div>
+      </a>
+      <a class="quicklink-card" href="https://linkedin.com/in/rjfonseca" target="_blank">
+        <div class="quicklink-icon">💼</div>
+        <div class="quicklink-name">LinkedIn</div>
+        <div class="quicklink-url">linkedin.com/in/rjfonseca</div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════════ -->
+<footer>
+  <div>
+    © 2026 <span>R.J. Fonseca, Jr.</span> | Riot Labs Portfolio | <span>Counselclaw</span> Dashboard
+  </div>
+  <span id="last-updated"></span>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════════ -->
+<script>
+  // ── LIVE CLOCK ──────────────────────────────────────────────────
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    const ss = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('live-clock').textContent = `${hh}:${mm}:${ss}`;
+
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June',
+                    'July','August','September','October','November','December'];
+    const dayName = days[now.getDay()];
+    const monthName = months[now.getMonth()];
+    const dateStr = `${dayName}, ${monthName} ${now.getDate()}, ${now.getFullYear()}`;
+    document.getElementById('live-date').textContent = dateStr;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ── LAST UPDATED ─────────────────────────────────────────────────
+  (function() {
+    const now = new Date();
+    const opts = { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' };
+    document.getElementById('last-updated').textContent =
+      'Dashboard loaded: ' + now.toLocaleDateString('en-US', opts);
+  })();
+
+  // ── TRIATHLON COUNTDOWN ─────────────────────────────────────────
+  (function() {
+    const raceDate = new Date('2026-10-04T07:00:00');
+    const now = new Date();
+    const msLeft = raceDate - now;
+    const daysLeft = Math.max(0, Math.ceil(msLeft / (1000*60*60*24)));
+    document.getElementById('tri-days').textContent = daysLeft.toLocaleString();
+
+    // Training progress: 19-week block ending on race day
+    const trainingStart = new Date(raceDate);
+    trainingStart.setDate(raceDate.getDate() - (19 * 7));
+    const totalMs = raceDate - trainingStart;
+    const elapsedMs = now - trainingStart;
+    const pct = Math.min(100, Math.max(0, (elapsedMs / totalMs) * 100));
+    const weeksElapsed = Math.max(0, Math.min(19, Math.floor(elapsedMs / (7*24*60*60*1000))));
+
+    document.getElementById('tri-bar').style.width = pct.toFixed(1) + '%';
+    document.getElementById('tri-pct').textContent = pct.toFixed(0) + '%';
+    document.getElementById('weeks-elapsed').textContent = weeksElapsed;
+  })();
+
+  // ── TODAY'S WORKOUT ─────────────────────────────────────────────
+  (function() {
+    const dow = new Date().getDay(); // 0=Sun, 1=Mon...
+    const workouts = {
+      0: { icon:'😴', name:'Rest Day — Recover & Refuel' },
+      1: { icon:'🏊', name:'Swim — Open Water Technique + Intervals' },
+      2: { icon:'🚴', name:'Bike — Zone 2 Endurance Ride' },
+      3: { icon:'🏃', name:'Run — Easy Aerobic Miles' },
+      4: { icon:'🏊', name:'Swim — Speed Work + Drills' },
+      5: { icon:'🚴', name:'Bike — Hill Repeats or Tempo' },
+      6: { icon:'🏃', name:'Run — Long Slow Distance' },
+    };
+    const w = workouts[dow];
+    document.getElementById('workout-icon').textContent = w.icon;
+    document.getElementById('workout-name').textContent = w.name;
+  })();
+
+  // ── SEED ROUND PROGRESS BAR ─────────────────────────────────────
+  (function() {
+    const committed = 0;
+    const target = 10000000;
+    const pct = Math.min(100, (committed / target) * 100);
+    document.getElementById('seed-bar').style.width = pct.toFixed(1) + '%';
+    document.getElementById('seed-pct').textContent = pct.toFixed(0) + '%';
+  })();
+
+  // ── CHECKLIST localStorage ──────────────────────────────────────
+  const TOTAL_CHECKS = 18;
+
+  function saveChecks() {
+    const state = {};
+    for (let i = 1; i <= TOTAL_CHECKS; i++) {
+      const el = document.getElementById('c' + i);
+      if (el) state['c' + i] = el.checked;
+    }
+    try { localStorage.setItem('counselclaw_checks', JSON.stringify(state)); } catch(e) {}
+  }
+
+  function loadChecks() {
+    try {
+      const saved = localStorage.getItem('counselclaw_checks');
+      if (!saved) return;
+      const state = JSON.parse(saved);
+      for (let i = 1; i <= TOTAL_CHECKS; i++) {
+        const el = document.getElementById('c' + i);
+        if (el && state['c' + i] !== undefined) el.checked = state['c' + i];
+      }
+    } catch(e) {}
+  }
+
+  function resetChecklist() {
+    if (!confirm('Reset all checklist items?')) return;
+    for (let i = 1; i <= TOTAL_CHECKS; i++) {
+      const el = document.getElementById('c' + i);
+      if (el) el.checked = false;
+    }
+    try { localStorage.removeItem('counselclaw_checks'); } catch(e) {}
+  }
+
+  loadChecks();
+</script>
+
+</body>
+</html>
